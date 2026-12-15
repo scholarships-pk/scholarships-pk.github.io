@@ -227,7 +227,13 @@
     <script>
       ;(function () {
         // ------------------------------------------------------------------
-        // The mirror list. Add or remove an entry here only.
+        // The mirror list, in the order they are tried. Order is the priority:
+        // the first copy that answers is the one that opens, so a copy listed
+        // earlier is never skipped for a faster one further down.
+        //
+        // Netlify sits last on purpose. Its free plan injects its own script
+        // into every page, which shows a "powered by Netlify" badge over the
+        // site. That is not our design, so it is the copy of last resort.
         // ------------------------------------------------------------------
         var MIRRORS = [
           { label: 'Cloudflare Pages', url: 'https://scholarships-pk.pages.dev' },
@@ -240,7 +246,8 @@
         // all fail, which a plain "did it answer" check would wrongly pass.
         var PROBE_PATH = '/brand/icon-192.png?probe='
         var TIMEOUT = 2000
-        var GIVE_UP = TIMEOUT + 400
+        // Every copy is tried in turn, so the deadline covers all of them.
+        var GIVE_UP = TIMEOUT * MIRRORS.length + 400
 
         var loading = document.getElementById('loading')
         var fallback = document.getElementById('fallback')
@@ -328,8 +335,24 @@
           }
 
           timer = setTimeout(giveUp, GIVE_UP)
-          MIRRORS.forEach(function (mirror) {
-            probe(mirror).then(open, function () {})
+          tryInOrder(0)
+        }
+
+        /**
+         * Try one copy at a time, in list order. A parallel race would send the
+         * reader wherever answers fastest, which is not the same as the copy we
+         * want them on: a cached host or a badge-bearing mirror can win it.
+         */
+        function tryInOrder(index) {
+          if (done) return
+          var mirror = MIRRORS[index]
+          if (!mirror) {
+            giveUp()
+            return
+          }
+
+          probe(mirror).then(open, function () {
+            tryInOrder(index + 1)
           })
         }
 
