@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- A doorway, not a destination: keep it out of search. -->
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="theme-color" content="#f9faf6" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#131313" media="(prefers-color-scheme: dark)" />
+    <title>Scholarship Tracker</title>
+    <meta
+      name="description"
+      content="A short, checked list of scholarships for Pakistani students."
+    />
+
+    <!-- The preview crawler runs outside Pakistan, so it can always reach the
+         share card on the canonical host. -->
+    <meta property="og:title" content="Scholarship Tracker — verified scholarships for Pakistani students" />
+    <meta property="og:description" content="A short, checked list of scholarships for Pakistani students." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://scholarships-pk.pages.dev/brand/og-default.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://scholarships-pk.pages.dev/brand/og-default.png" />
+
+    <style>
+      :root {
+        --canvas: #f9faf6;
+        --ink: #1a1c1a;
+        --ink-60: #5c625d;
+        --ring: rgba(26, 28, 26, 0.18);
+        --spinner: #1a1c1a;
+        --link: #0d7a43;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --canvas: #131313;
+          --ink: #eeeeee;
+          --ink-60: #a8adaa;
+          --ring: rgba(238, 238, 238, 0.18);
+          --spinner: #eeeeee;
+          --link: #7fd88f;
+        }
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      [hidden] {
+        display: none !important;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        min-height: 100vh;
+        min-height: 100dvh;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        background: var(--canvas);
+        color: var(--ink);
+        font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        text-align: center;
+      }
+
+      .stage {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .mark {
+        width: 72px;
+        height: auto;
+      }
+
+      .name {
+        margin: 0;
+        font-size: 20px;
+        line-height: 26px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+        color: var(--ink);
+      }
+
+      /* The same circular spinner GitHub shows while a deploy runs. */
+      .loading {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        margin: 2px 0 0;
+        font-size: 14px;
+        line-height: 20px;
+        color: var(--ink-60);
+      }
+
+      .spinner {
+        width: 16px;
+        height: 16px;
+        flex: 0 0 auto;
+        border-radius: 50%;
+        border: 2px solid var(--ring);
+        border-top-color: var(--spinner);
+        animation: spin 700ms linear infinite;
+      }
+
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      /* Only appears when no copy answers. */
+      .fallback {
+        max-width: 34ch;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .fallback__text {
+        margin: 0;
+        font-size: 14px;
+        line-height: 1.55;
+        color: var(--ink-60);
+      }
+
+      .fallback__links {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      .fallback__links a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        padding: 0 10px;
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--link);
+        text-underline-offset: 3px;
+      }
+
+      .retry {
+        min-height: 44px;
+        padding: 0 18px;
+        border: 0;
+        background: var(--ink);
+        color: var(--canvas);
+        font: inherit;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .retry:hover {
+        background: var(--link);
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--link);
+        outline-offset: 3px;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .spinner {
+          animation-duration: 2400ms;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="stage">
+      <svg class="mark" viewBox="63 100 386 312" role="img" aria-label="Scholarship Tracker">
+        <g transform="translate(256 256) scale(1) translate(-256 -256)">
+          <path
+            d="M446.00 268.10L446.00 196.70L256.00 101.70L66.00 196.70L256.00 291.70L303.20 315.30L256.00 338.90L66.00 243.90L66.00 315.30L256.00 410.30L446.00 315.30L256.00 220.30L208.80 196.70L256.00 173.10Z"
+            fill="#1B4332"></path>
+          <path
+            d="M63.03 196.00L255.69 292.33L303.04 316.00L448.97 316.00L256.31 219.67L208.96 196.00Z"
+            fill="#4C7A62"></path>
+          <path d="M303.04 314.60L255.30 338.47L255.30 411.43L448.97 314.60Z" fill="#1B4332"></path>
+          <path d="M256.70 338.47L65.30 242.77L65.30 315.73L256.70 411.43Z" fill="#FB7B54"></path>
+          <path d="M208.96 197.40L256.70 173.53L256.70 100.57L63.03 197.40Z" fill="#012D1D"></path>
+          <path d="M255.30 173.53L446.70 269.23L446.70 196.27L255.30 100.57Z" fill="#1B4332"></path>
+        </g>
+      </svg>
+
+      <h1 class="name">Scholarship Tracker</h1>
+
+      <p class="loading" id="loading" role="status" aria-live="polite">
+        <span class="spinner" aria-hidden="true"></span>
+        <span>Opening…</span>
+      </p>
+
+      <div class="fallback" id="fallback" hidden>
+        <p class="fallback__text">
+          This site could not be reached from your network. Try another copy, or switch from Wi-Fi to
+          mobile data.
+        </p>
+        <div class="fallback__links" id="links"></div>
+        <button class="retry" id="retry" type="button">Try again</button>
+      </div>
+
+      <noscript>
+        <p class="fallback__text">
+          Open <a href="https://scholarships-pk.vercel.app">scholarships-pk.vercel.app</a>.
+        </p>
+      </noscript>
+    </main>
+
+    <script>
+      ;(function () {
+        // ------------------------------------------------------------------
+        // The mirror list. Add or remove an entry here only.
+        // ------------------------------------------------------------------
+        var MIRRORS = [
+          { label: 'Cloudflare Pages', url: 'https://scholarships-pk.pages.dev' },
+          { label: 'Vercel', url: 'https://scholarships-pk.vercel.app' },
+          { label: 'Netlify', url: 'https://scholarships-pk.netlify.app' },
+        ]
+
+        // A real file from the site. Only a working copy returns bytes that
+        // decode as an image: a block page, a firewall page and a login wall
+        // all fail, which a plain "did it answer" check would wrongly pass.
+        var PROBE_PATH = '/brand/icon-192.png?probe='
+        var TIMEOUT = 2000
+        var GIVE_UP = TIMEOUT + 400
+
+        var loading = document.getElementById('loading')
+        var fallback = document.getElementById('fallback')
+        var links = document.getElementById('links')
+        var retry = document.getElementById('retry')
+
+        var done = false
+        var timer = null
+
+        function buildLinks() {
+          links.textContent = ''
+          MIRRORS.forEach(function (mirror) {
+            var a = document.createElement('a')
+            a.href = mirror.url
+            a.textContent = mirror.label
+            a.rel = 'noopener'
+            links.append(a)
+          })
+        }
+
+        function probe(mirror) {
+          return new Promise(function (resolve, reject) {
+            var started = Date.now()
+            var img = new Image()
+            var settled = false
+            var timer = setTimeout(function () {
+              settle(reject, new Error('timeout'))
+            }, TIMEOUT)
+
+            function settle(fn, value) {
+              if (settled) return
+              settled = true
+              clearTimeout(timer)
+              img.onload = null
+              img.onerror = null
+              if (fn === reject) img.src = ''
+              fn(value)
+            }
+
+            img.onload = function () {
+              settle(resolve, mirror)
+            }
+            img.onerror = function () {
+              settle(reject, new Error('not our file'))
+            }
+            img.src = mirror.url + PROBE_PATH + started
+          })
+        }
+
+        function open(mirror) {
+          if (done) return
+          done = true
+          clearTimeout(timer)
+          window.location.replace(mirror.url + '/')
+        }
+
+        function giveUp() {
+          if (done) return
+          done = true
+          clearTimeout(timer)
+          loading.hidden = true
+          fallback.hidden = false
+        }
+
+        function start() {
+          done = false
+          clearTimeout(timer)
+          loading.hidden = false
+          fallback.hidden = true
+          buildLinks()
+
+          // If one of the copies is already serving this page, it works on this
+          // network by definition. Open it without a probe.
+          var here = MIRRORS.filter(function (m) {
+            return m.url === location.origin
+          })[0]
+          if (here) {
+            open(here)
+            return
+          }
+
+          if (navigator.onLine === false) {
+            giveUp()
+            return
+          }
+
+          timer = setTimeout(giveUp, GIVE_UP)
+          MIRRORS.forEach(function (mirror) {
+            probe(mirror).then(open, function () {})
+          })
+        }
+
+        retry.addEventListener('click', start)
+        start()
+      })()
+    </script>
+  </body>
+</html>
